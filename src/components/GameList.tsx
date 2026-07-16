@@ -5,6 +5,7 @@ import Image from "next/image";
 import Game from "./Game";
 import { useEffect, useState } from "react";
 import getTranslations from "@/getTranslations";
+import { motion } from "framer-motion";
 
 export interface Game {
     id: string;
@@ -67,7 +68,7 @@ const GameList: FC<Props> = ({ language }) => {
                     <h1 className="text-center text-xl font-bold">
                         {localization.games}
                     </h1>
-                    {data.games.map((game) => (
+                    {data.games.map((game, index) => (
                         <Game
                             key={game.id}
                             title={game.title}
@@ -78,6 +79,7 @@ const GameList: FC<Props> = ({ language }) => {
                             playstoreUrl={game.urls.playstore}
                             itchUrl={game.urls.itch}
                             language={language}
+                            index={index}
                         />
                     ))}
                 </div>

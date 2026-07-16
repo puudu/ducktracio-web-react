@@ -7,7 +7,7 @@ const BottomBar = () => {
             width="0"
             height="0"
             sizes="100vw"
-            className="h-auto w-full"
+            className="h-auto w-full bg-white"
             alt=""
         />
     );

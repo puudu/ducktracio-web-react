@@ -45,7 +45,7 @@ const GameInfo = ({ params }: { params: { id: string } }) => {
                 backgroundPath={game.imagesPath.background}
                 title={game.title}
             />
-            <div className="mx-5 mt-2 xl:mx-52">
+            <div className="bg-white px-5 pt-2 text-black xl:px-52">
                 <p>{game.description}</p>
                 <div className="my-4 flex items-center justify-around">
                     {game.urls.playstore && (

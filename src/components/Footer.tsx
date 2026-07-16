@@ -1,3 +1,5 @@
+"use client";
+
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import {
@@ -9,47 +11,35 @@ import {
 } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
+import { motion } from "framer-motion";
+
+const socialLinks = [
+    { url: "https://instagram.com/ducktracio", icon: faInstagram },
+    { url: "https://twitter.com/Ducktracio", icon: faXTwitter },
+    { url: "https://play.google.com/store/apps/dev?id=8767788395082451067", icon: faGooglePlay },
+    { url: "https://ducktracio.itch.io/", icon: faItchIo },
+    { url: "https://www.deviantart.com/ducktracio", icon: faDeviantart },
+    { url: "mailto:ducktracio@gmail.com", icon: faEnvelope },
+];
 
 const Footer = () => {
     return (
-        <div className="bg-black ">
-            <div className="grid grid-cols-6 px-10 pb-6 pt-10 text-gray-500">
-                <Link
-                    href="https://instagram.com/ducktracio"
-                    className="flex justify-center hover:text-white"
-                >
-                    <FontAwesomeIcon icon={faInstagram} width={30} />
-                </Link>
-                <Link
-                    href="https://twitter.com/Ducktracio"
-                    className="flex justify-center hover:text-white"
-                >
-                    <FontAwesomeIcon icon={faXTwitter} width={30} />
-                </Link>
-                <Link
-                    href="https://play.google.com/store/apps/dev?id=8767788395082451067"
-                    className="flex justify-center hover:text-white"
-                >
-                    <FontAwesomeIcon icon={faGooglePlay} width={30} />
-                </Link>
-                <Link
-                    href="https://ducktracio.itch.io/"
-                    className="flex justify-center hover:text-white"
-                >
-                    <FontAwesomeIcon icon={faItchIo} width={30} />
-                </Link>
-                <Link
-                    href="https://www.deviantart.com/ducktracio"
-                    className="flex justify-center hover:text-white"
-                >
-                    <FontAwesomeIcon icon={faDeviantart} width={20} />
-                </Link>
-                <Link
-                    href="mailto:ducktracio@gmail.com"
-                    className="flex justify-center hover:text-white"
-                >
-                    <FontAwesomeIcon icon={faEnvelope} width={30} />
-                </Link>
+        <div className="bg-black">
+            <div className="grid grid-cols-6 px-10 pb-6 pt-10">
+                {socialLinks.map((link) => (
+                    <Link
+                        key={link.url}
+                        href={link.url}
+                        className="flex justify-center text-gray-500 hover:text-white"
+                    >
+                        <motion.div
+                            whileHover={{ scale: 1.2 }}
+                            transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                        >
+                            <FontAwesomeIcon icon={link.icon} width={32} height={32} />
+                        </motion.div>
+                    </Link>
+                ))}
             </div>
             <div className="pb-3 text-center text-white">
                 Copyright © 2023 - 2026 Ducktracio

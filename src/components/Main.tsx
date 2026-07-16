@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import SocialMediaButton from "./SocialMediaButton";
 import {
@@ -11,10 +13,20 @@ import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 
 import React, { FC } from "react";
 import getTranslations from "@/getTranslations";
+import { motion } from "framer-motion";
 
 interface Props {
     language: string;
 }
+
+const socialLinks = [
+    { url: "https://instagram.com/ducktracio", isPink: true, icon: faInstagram, width: 20 },
+    { url: "https://twitter.com/Ducktracio", isPink: false, icon: faXTwitter, width: 20 },
+    { url: "https://play.google.com/store/apps/dev?id=8767788395082451067", isPink: true, icon: faGooglePlay, width: 20 },
+    { url: "https://ducktracio.itch.io/", isPink: false, icon: faItchIo, width: 20 },
+    { url: "https://www.deviantart.com/ducktracio", isPink: true, icon: faDeviantart, width: 12 },
+    { url: "mailto:ducktracio@gmail.com", isPink: false, icon: faEnvelope, width: 20 },
+];
 
 const Main: FC<Props> = ({ language }) => {
     const localization = getTranslations(language);
@@ -38,42 +50,21 @@ const Main: FC<Props> = ({ language }) => {
                         {localization.programing_digitalart_gamedev}
                     </h2>
                     <div className="mx-10 mb-5 grid grid-cols-3 content-center gap-4 lg:grid-cols-6">
-                        <SocialMediaButton
-                            url="https://instagram.com/ducktracio"
-                            isPink={true}
-                            icon={faInstagram}
-                            width={20}
-                        />
-                        <SocialMediaButton
-                            url="https://twitter.com/Ducktracio"
-                            isPink={false}
-                            icon={faXTwitter}
-                            width={20}
-                        />
-                        <SocialMediaButton
-                            url="https://play.google.com/store/apps/dev?id=8767788395082451067"
-                            isPink={true}
-                            icon={faGooglePlay}
-                            width={20}
-                        />
-                        <SocialMediaButton
-                            url="https://ducktracio.itch.io/"
-                            isPink={false}
-                            icon={faItchIo}
-                            width={20}
-                        />
-                        <SocialMediaButton
-                            url="https://www.deviantart.com/ducktracio"
-                            isPink={true}
-                            icon={faDeviantart}
-                            width={12}
-                        />
-                        <SocialMediaButton
-                            url="mailto:ducktracio@gmail.com"
-                            isPink={false}
-                            icon={faEnvelope}
-                            width={20}
-                        />
+                        {socialLinks.map((link, i) => (
+                            <motion.div
+                                key={link.url}
+                                initial={{ opacity: 0, scale: 0.5 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                transition={{ duration: 0.3, delay: 0.5 + i * 0.08 }}
+                            >
+                                <SocialMediaButton
+                                    url={link.url}
+                                    isPink={link.isPink}
+                                    icon={link.icon}
+                                    width={link.width}
+                                />
+                            </motion.div>
+                        ))}
                     </div>
                 </div>
             </div>

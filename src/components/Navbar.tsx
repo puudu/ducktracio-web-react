@@ -1,8 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { FC } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faRepeat } from "@fortawesome/free-solid-svg-icons";
+import { motion } from "framer-motion";
 
 interface Props {
     language: string;
@@ -33,7 +36,12 @@ const Navbar: FC<Props> = ({ language, currentUrl }) => {
                 href={switchLanguageUrl}
                 className="flex items-center space-x-2 rounded bg-white px-4 py-2 text-black"
             >
-                <FontAwesomeIcon icon={faRepeat} width={17} className="mr-1" />
+                <motion.div
+                    whileHover={{ rotate: 180 }}
+                    transition={{ duration: 0.3 }}
+                >
+                    <FontAwesomeIcon icon={faRepeat} width={17} className="mr-1" />
+                </motion.div>
                 {switchLanguageText}
             </Link>
         </div>

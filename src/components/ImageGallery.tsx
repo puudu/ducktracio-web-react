@@ -1,6 +1,8 @@
 "use client";
+
 import Image from "next/image";
 import { useEffect } from "react";
+import { motion } from "framer-motion";
 
 interface Props {
     screenshotPath: string;
@@ -20,7 +22,12 @@ const ImageGallery: React.FC<Props> = ({ screenshotPath, size, alt }) => {
     }, []);
 
     return (
-        <a
+        <motion.a
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: "-30px" }}
+            transition={{ duration: 0.4 }}
+            whileHover={{ scale: 1.03 }}
             className="relative h-0 w-full rounded-md bg-black pb-[56.25%]"
             data-fslightbox="gallery"
             href={screenshotPath}
@@ -32,7 +39,7 @@ const ImageGallery: React.FC<Props> = ({ screenshotPath, size, alt }) => {
                 height={size}
                 alt={alt}
             />
-        </a>
+        </motion.a>
     );
 };
 

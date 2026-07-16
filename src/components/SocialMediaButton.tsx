@@ -1,5 +1,8 @@
+"use client";
+
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+import { motion } from "framer-motion";
 
 interface SocialMediaButtonProps {
     url: string;
@@ -19,11 +22,14 @@ const SocialMediaButton: React.FC<SocialMediaButtonProps> = ({
     return (
         <div className="col-span-1 flex items-center justify-center">
             <a href={url}>
-                <div
+                <motion.div
+                    whileHover={{ scale: 1.2 }}
+                    whileTap={{ scale: 0.9 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 17 }}
                     className={`flex h-12 w-12 items-center justify-center rounded-full ${bgColorClass} border-x-white p-2 hover:text-white`}
                 >
                     <FontAwesomeIcon icon={icon} width={width} />
-                </div>
+                </motion.div>
             </a>
         </div>
     );

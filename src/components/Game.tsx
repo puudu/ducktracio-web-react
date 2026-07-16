@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 
 interface GameSummary {
     title: string;
@@ -10,6 +13,7 @@ interface GameSummary {
     itchUrl: string;
     id: string;
     language: string;
+    index?: number;
 }
 
 const Game = ({
@@ -21,13 +25,21 @@ const Game = ({
     itchUrl,
     id,
     language,
+    index = 0,
 }: GameSummary) => {
     let gameUrl = "/games/" + id;
 
     if (language !== "en") gameUrl = "/" + language + gameUrl;
 
     return (
-        <div className="my-3 rounded-md p-3 hover:bg-gray-300">
+        <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.4, delay: index * 0.1 }}
+            whileHover={{ scale: 1.01 }}
+            className="my-3 rounded-md p-3"
+        >
             <div className="grid grid-cols-4">
                 <div className="col-span-4 flex items-center justify-center md:col-span-1">
                     <Link href={gameUrl}>
@@ -72,7 +84,7 @@ const Game = ({
                     </div>
                 </div>
             </div>
-        </div>
+        </motion.div>
     );
 };
 
