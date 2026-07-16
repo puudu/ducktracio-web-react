@@ -35,7 +35,7 @@
             "id": "sf-dahlia-dreams",
             "title": "Sleeping Flowers: Dahlia Dreams",
             "description": "Embárcate en los sueños de Stella en esta nueva aventura Shoot 'em Up. Esquiva, dispara, lanza hechizos, adquiere nuevas habilidades y enfrenta a los desafiantes jefes de cada nivel.",
-            "status": "Publicado",
+            "status": "No disponible",
             "release": "13 de agosto, 2023",
             "platforms": "Windows y Linux",
             "genre": "Shoot 'em Up, Bullet hell",
@@ -44,7 +44,7 @@
             "urls": {
                 "page": "/games/sf-dahlia-dreams",
                 "playstore": "",
-                "itch": "https://ducktracio.itch.io/sleeping-flowers-dahlia-dreams",
+                "itch": "",
                 "trailer": ""
             },
             "imagesPath": {
