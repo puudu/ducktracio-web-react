@@ -11,9 +11,10 @@ import AllGames from "@/components/AllGames";
 import getTranslations from "@/getTranslations";
 import GameNotFound from "@/components/GameNotFound";
 
-export const generateMetadata = ({ params }: { params: { id: string } }) => {
+export const generateMetadata = async ({ params }: { params: Promise<{ id: string }> }) => {
+    const { id } = await params;
     const game: Game | undefined = gamesInfo.games.find(
-        (game: { id: string }) => game.id === params.id
+        (game: { id: string }) => game.id === id
     );
 
     return {
@@ -27,10 +28,11 @@ export const generateStaticParams = () => {
     return games.map((game) => ({ id: game.id }));
 };
 
-const GameInfo = ({ params }: { params: { id: string } }) => {
+const GameInfo = async ({ params }: { params: Promise<{ id: string }> }) => {
+    const { id } = await params;
     const localization = getTranslations("en");
     const game: Game | undefined = gamesInfo.games.find(
-        (game: { id: string }) => game.id === params.id
+        (game: { id: string }) => game.id === id
     );
 
     if (!game) {
@@ -39,7 +41,7 @@ const GameInfo = ({ params }: { params: { id: string } }) => {
 
     return (
         <>
-            <Navbar language="en" currentUrl={"/games/" + params.id} />
+            <Navbar language="en" currentUrl={"/games/" + id} />
             <TopGamePresentation
                 logoPath={game.imagesPath.logo}
                 backgroundPath={game.imagesPath.background}
@@ -55,6 +57,7 @@ const GameInfo = ({ params }: { params: { id: string } }) => {
                                 width={200}
                                 height={0}
                                 alt=""
+                                style={{ height: "auto" }}
                             />
                         </Link>
                     )}
@@ -65,6 +68,7 @@ const GameInfo = ({ params }: { params: { id: string } }) => {
                                 width={200}
                                 height={0}
                                 alt=""
+                                style={{ height: "auto" }}
                             />
                         </Link>
                     )}

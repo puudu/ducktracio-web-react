@@ -50,6 +50,7 @@ const Game = ({
                             height="0"
                             sizes="100vw"
                             alt={imageAlt}
+                            style={{ width: "auto", height: "auto" }}
                         />
                     </Link>
                 </div>
@@ -68,6 +69,7 @@ const Game = ({
                                     width={200}
                                     height={0}
                                     alt=""
+                                    style={{ height: "auto" }}
                                 />
                             </Link>
                         )}
@@ -78,6 +80,7 @@ const Game = ({
                                     width={200}
                                     height={0}
                                     alt=""
+                                    style={{ height: "auto" }}
                                 />
                             </Link>
                         )}

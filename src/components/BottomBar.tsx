@@ -9,6 +9,7 @@ const BottomBar = () => {
             sizes="100vw"
             className="h-auto w-full bg-white"
             alt=""
+            style={{ width: "auto", height: "auto" }}
         />
     );
 };

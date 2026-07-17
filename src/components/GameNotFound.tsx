@@ -14,6 +14,7 @@ const GameNotFound = () => {
                         width={300}
                         height={300}
                         alt="Naomi - Sleeping Flowers Thread Curse - Ducktracio"
+                        loading="eager"
                     />
                 </div>
                 <Link

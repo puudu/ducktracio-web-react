@@ -31,9 +31,8 @@ const TopGamePresentation: FC<GamePresentation> = ({
                 width="0"
                 height="0"
                 sizes="100vw"
-                className="h-auto w-full"
                 alt={title + " game background - Ducktracio"}
-                style={{ zIndex: 0 }}
+                style={{ zIndex: 0, width: "100%", height: "auto" }}
             />
             <motion.div
                 initial={{ opacity: 0, scale: 0.8, x: "-50%", y: "-50%" }}
