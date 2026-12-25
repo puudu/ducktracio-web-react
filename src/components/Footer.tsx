@@ -75,7 +75,7 @@ const Footer = ({ language }: Props) => {
                 ))}
             </div>
             <div className="pb-3 text-center text-white">
-                Copyright © 2023 - 2026 Ducktracio
+                Copyright © 2023 - 2027 Ducktracio
             </div>
         </footer>
     );
