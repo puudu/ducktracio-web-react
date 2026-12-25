@@ -3,7 +3,7 @@
 ## Resources
 
 -   [React](https://react.dev/)
--   [Next JS 13](https://nextjs.org/)
+-   [Next JS 16](https://nextjs.org/)
 -   [TypeScript](https://www.typescriptlang.org/)
 -   [tailwindcss](https://tailwindcss.com/)
 -   [Fontawesome](https://fontawesome.com/)

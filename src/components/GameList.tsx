@@ -52,7 +52,7 @@ const GameList: FC<Props> = ({ language }) => {
             .then((response) => response.json())
             .then((data) => setData(data))
             .catch((error) => console.error("Error:", error));
-    });
+    }, [language]);
 
     if (!data) {
         return (
