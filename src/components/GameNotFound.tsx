@@ -19,7 +19,7 @@ const GameNotFound = () => {
                 </div>
                 <Link
                     href={"/"}
-                    className="rounded-md border bg-black p-2 text-white hover:bg-white hover:text-black"
+                    className="rounded-md border border-gray-200 bg-black p-2 text-white hover:bg-white hover:text-black"
                 >
                     Return to home
                 </Link>

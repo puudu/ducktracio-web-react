@@ -34,7 +34,7 @@ const Navbar: FC<Props> = ({ language, currentUrl }) => {
             </Link>
             <Link
                 href={switchLanguageUrl}
-                className="flex items-center space-x-2 rounded bg-white px-4 py-2 text-black"
+                className="flex items-center space-x-2 rounded-sm bg-white px-4 py-2 text-black"
             >
                 <motion.div
                     whileHover={{ rotate: 180 }}

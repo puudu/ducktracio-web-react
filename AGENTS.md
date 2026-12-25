@@ -1,12 +1,13 @@
 # AGENTS.md
 
-Ducktracio game developer landing page. Next.js 13 App Router + React + TypeScript + Tailwind CSS.
+Ducktracio game developer landing page. Next.js 16 App Router + React 19 + TypeScript 6 + Tailwind CSS 4. Requires Node 26 LTS (`.nvmrc`; run `nvm use`).
 
 ## Commands
 
 - `npm run dev` — dev server
 - `npm run build` — production build
-- `npm run lint` — ESLint (next/core-web-vitals)
+- `npm run lint` — ESLint (flat config in `eslint.config.mjs`, next/core-web-vitals)
+- `npm run typecheck` — TypeScript without emitting (run `npm run build` first on a clean checkout to generate the route types)
 - No test framework is configured.
 
 ## Project structure
@@ -29,9 +30,9 @@ public/
   img/          # Static images (logos, game assets)
 ```
 
-## i18n (manual, not next-intl)
+## i18n (manual)
 
-The project has `next-intl` in dependencies but does **not** use it. i18n is entirely manual:
+There is no i18n library; it is entirely manual:
 - UI strings: `src/locales/{en,es}.js` — plain JS objects, accessed via `getTranslations(language)`.
 - Game data: `public/locales/gamesInfo_{en,es}.json` — fetched at runtime by the `GameList` client component.
 - Language is threaded through as a `language` prop to components; there is no locale routing middleware.
@@ -41,11 +42,11 @@ When adding content, you must update **both** locale files (`en.js` / `es.js`) a
 
 ## Routing
 
-Routes are manually duplicated per language — there is no `next-intl` middleware or `next.config.js` locale config. Language switching is handled in `Navbar.tsx` by constructing URLs manually.
+Routes are manually duplicated per language — there is no locale middleware or `next.config.js` locale config. Language switching is handled in `Navbar.tsx` by constructing URLs manually.
 
 ## Style
 
-- Tailwind CSS with Prettier plugin (`prettier-plugin-tailwindcss`) for automatic class sorting.
+- Tailwind CSS 4, configured in CSS (`src/app/globals.css`; there is no `tailwind.config`), with Prettier plugin (`prettier-plugin-tailwindcss`) for automatic class sorting.
 - Prettier config: 4-space indent, double quotes, semicolons, trailing commas (es5). See `.prettierrc`.
 - Path alias: `@/*` → `./src/*`.
 - Font: Lexend (via `next/font/google`, loaded in `src/app/layout.tsx`).
@@ -54,6 +55,6 @@ Routes are manually duplicated per language — there is no `next-intl` middlewa
 ## Gotchas
 
 - `GameList` is a `"use client"` component that fetches game data via `fetch()` at runtime — it reads from `public/locales/`. The dynamic game pages (`games/[id]`) import the JSON directly at build time.
-- `next-intl` in `package.json` is unused dead weight.
+- Keep `typescript` below 6.1 and `eslint` on 9.x until `eslint-config-next` and its plugins support newer majors (check their `peerDependencies`).
 - Game detail pages use `generateStaticParams` for static generation — new games added to the JSON files will get pages at build time.
 - No env files, no CI config, no test suite.
