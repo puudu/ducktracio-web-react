@@ -6,9 +6,11 @@ import { FC } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faRepeat } from "@fortawesome/free-solid-svg-icons";
 import { motion } from "framer-motion";
+import getTranslations from "@/getTranslations";
+import type { Language } from "@/lib/language";
 
 interface Props {
-    language: string;
+    language: Language;
     currentUrl: string;
 }
 
@@ -23,28 +25,34 @@ const Navbar: FC<Props> = ({ language, currentUrl }) => {
         switchLanguageText = "English";
     }
     return (
-        <div className="flex items-center justify-between bg-black p-4">
+        <nav className="flex items-center justify-between bg-black p-4">
             <Link href={homeUrl}>
                 <Image
                     src="/img/logos/logo_nobg.png"
-                    alt=""
+                    alt={getTranslations(language).home_link}
                     width={50}
                     height={50}
                 />
             </Link>
             <Link
                 href={switchLanguageUrl}
+                hrefLang={language === "en" ? "es" : "en"}
+                lang={language === "en" ? "es" : "en"}
                 className="flex items-center space-x-2 rounded-sm bg-white px-4 py-2 text-black"
             >
                 <motion.div
                     whileHover={{ rotate: 180 }}
                     transition={{ duration: 0.3 }}
                 >
-                    <FontAwesomeIcon icon={faRepeat} width={17} className="mr-1" />
+                    <FontAwesomeIcon
+                        icon={faRepeat}
+                        width={17}
+                        className="mr-1"
+                    />
                 </motion.div>
                 {switchLanguageText}
             </Link>
-        </div>
+        </nav>
     );
 };
 

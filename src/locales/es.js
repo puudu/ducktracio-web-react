@@ -1,4 +1,16 @@
 const localization = {
+    home_description:
+        "Ducktracio es un desarrollador independiente de videojuegos. Descubre juegos arcade, shoot 'em up y roguelite con arte propio para Android, Windows y Linux.",
+    games_description:
+        "Todos los juegos desarrollados por Ducktracio: arcade, shoot 'em up y roguelite para Android, Windows y Linux.",
+    screenshot: "captura",
+    trailer: "Tráiler",
+    characters: "personajes",
+    available_google_play: "disponible en Google Play",
+    available_itch: "disponible en itch.io",
+    home_link: "Ducktracio: inicio",
+    email: "Correo electrónico",
+    page_not_found: "¡Página no encontrada!",
     programing_digitalart_gamedev:
         "Programación, arte digital y desarrollo de videojuegos.",
     information: "Información",
@@ -11,7 +23,6 @@ const localization = {
     languages: "Idiomas",
     screenshots: "Capturas de pantalla",
     all_games: "Todos los juegos",
-    loading: "Cargando",
     game_not_found: "¡Juego no encontrado!",
     return_to_home: "Volver al inicio",
     language_switch: "Switch to english",
