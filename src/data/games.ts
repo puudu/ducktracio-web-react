@@ -14,6 +14,8 @@ export interface GameData {
     title: string;
     genre: string;
     playerCount: string;
+    /** Shows the logo larger on the game page, for landscape logos. */
+    wideLogo?: boolean;
     /** Leave a URL empty to hide its button or section. */
     urls: {
         playstore: string;
@@ -36,6 +38,7 @@ const games: GameData[] = [
     {
         id: "sf-thread-curse",
         title: "Thread Curse",
+        wideLogo: true,
         genre: "Arcade",
         playerCount: "1 - 2",
         urls: {

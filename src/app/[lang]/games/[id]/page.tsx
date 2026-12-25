@@ -52,6 +52,7 @@ const GameInfo = async ({ params }: Props) => {
             <main>
                 <TopGamePresentation
                     logoPath={game.imagesPath.logo}
+                    wideLogo={game.wideLogo}
                     backgroundPath={game.imagesPath.background}
                     title={game.title}
                 />
