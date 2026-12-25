@@ -45,8 +45,8 @@ const games: GameData[] = [
             trailer: "https://www.youtube.com/embed/KNunwt1rrBk",
         },
         imagesPath: {
-            cover: "/img/games/sf_thread_curse/cover.png",
-            logo: "/img/games/sf_thread_curse/logo.png",
+            cover: "/img/games/sf_thread_curse/cover_v2.png",
+            logo: "/img/games/sf_thread_curse/logo_v2.png",
             background: "/img/games/sf_thread_curse/func_graph.png",
             groupPortrait: "/img/games/sf_thread_curse/portd.png",
             screenshots: {
