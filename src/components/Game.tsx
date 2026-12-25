@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import getTranslations from "@/getTranslations";
+import { localizedPath, type Language } from "@/lib/language";
 
 interface GameSummary {
     title: string;
@@ -12,7 +14,8 @@ interface GameSummary {
     playstoreUrl: string;
     itchUrl: string;
     id: string;
-    language: string;
+    language: Language;
+    titleAs: "h2" | "h3";
     index?: number;
 }
 
@@ -25,11 +28,11 @@ const Game = ({
     itchUrl,
     id,
     language,
+    titleAs: Title,
     index = 0,
 }: GameSummary) => {
-    let gameUrl = "/games/" + id;
-
-    if (language !== "en") gameUrl = "/" + language + gameUrl;
+    const localization = getTranslations(language);
+    const gameUrl = localizedPath(language, "/games/" + id);
 
     return (
         <motion.div
@@ -56,7 +59,7 @@ const Game = ({
                 </div>
                 <div className="col-span-4 px-3 md:col-span-3">
                     <Link href={gameUrl}>
-                        <h1 className="text-center text-lg">{title}</h1>
+                        <Title className="text-center text-lg">{title}</Title>
                         <p className="text-justify text-sm text-gray-600">
                             {description}
                         </p>
@@ -68,7 +71,7 @@ const Game = ({
                                     src="/img/games/playstore.png"
                                     width={200}
                                     height={0}
-                                    alt=""
+                                    alt={`${title}: ${localization.available_google_play}`}
                                     style={{ height: "auto" }}
                                 />
                             </Link>
@@ -79,7 +82,7 @@ const Game = ({
                                     src="/img/games/itchio.png"
                                     width={200}
                                     height={0}
-                                    alt=""
+                                    alt={`${title}: ${localization.available_itch}`}
                                     style={{ height: "auto" }}
                                 />
                             </Link>

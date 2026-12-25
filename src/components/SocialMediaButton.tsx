@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 
 interface SocialMediaButtonProps {
     url: string;
+    label: string;
     isPink: boolean;
     icon: IconDefinition;
     width: number;
@@ -13,6 +14,7 @@ interface SocialMediaButtonProps {
 
 const SocialMediaButton: React.FC<SocialMediaButtonProps> = ({
     url,
+    label,
     isPink,
     icon,
     width,
@@ -21,7 +23,7 @@ const SocialMediaButton: React.FC<SocialMediaButtonProps> = ({
 
     return (
         <div className="col-span-1 flex items-center justify-center">
-            <a href={url}>
+            <a href={url} aria-label={label}>
                 <motion.div
                     whileHover={{ scale: 1.2 }}
                     whileTap={{ scale: 0.9 }}
