@@ -14,6 +14,8 @@ export interface GameData {
     title: string;
     genre: string;
     playerCount: string;
+    /** Shows the logo larger on the game page, for landscape logos. */
+    wideLogo?: boolean;
     /** Leave a URL empty to hide its button or section. */
     urls: {
         playstore: string;
@@ -36,6 +38,7 @@ const games: GameData[] = [
     {
         id: "sf-thread-curse",
         title: "Thread Curse",
+        wideLogo: true,
         genre: "Arcade",
         playerCount: "1 - 2",
         urls: {
@@ -45,8 +48,8 @@ const games: GameData[] = [
             trailer: "https://www.youtube.com/embed/KNunwt1rrBk",
         },
         imagesPath: {
-            cover: "/img/games/sf_thread_curse/cover.png",
-            logo: "/img/games/sf_thread_curse/logo.png",
+            cover: "/img/games/sf_thread_curse/cover_v2.png",
+            logo: "/img/games/sf_thread_curse/logo_v2.png",
             background: "/img/games/sf_thread_curse/func_graph.png",
             groupPortrait: "/img/games/sf_thread_curse/portd.png",
             screenshots: {
