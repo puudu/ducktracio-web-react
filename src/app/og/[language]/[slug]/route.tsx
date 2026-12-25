@@ -19,8 +19,10 @@ export const GET = async (
     _request: Request,
     { params }: { params: Promise<{ language: string; slug: string }> }
 ) => {
-    const { language, slug } = await params;
-    const game = getGame(language as Language, slug);
+    const { language: languageParam, slug } = await params;
+    // Safe: dynamicParams only allows the languages generated above.
+    const language = languageParam as Language;
+    const game = getGame(language, slug);
 
     if (game) {
         return createOgImage({

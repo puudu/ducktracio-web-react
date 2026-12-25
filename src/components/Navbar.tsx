@@ -7,26 +7,20 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faRepeat } from "@fortawesome/free-solid-svg-icons";
 import { motion } from "framer-motion";
 import getTranslations from "@/getTranslations";
-import type { Language } from "@/lib/language";
+import { localizedPath, type Language } from "@/lib/language";
 
 interface Props {
     language: Language;
-    currentUrl: string;
+    /** Path of the page without language prefix, e.g. "/games". */
+    path: string;
 }
 
-const Navbar: FC<Props> = ({ language, currentUrl }) => {
-    let homeUrl = "/";
-    let switchLanguageUrl = "/es" + currentUrl;
-    let switchLanguageText = "Español";
+const Navbar: FC<Props> = ({ language, path }) => {
+    const otherLanguage = language === "en" ? "es" : "en";
 
-    if (language !== "en") {
-        homeUrl += language;
-        if (currentUrl) switchLanguageUrl = currentUrl.slice(3);
-        switchLanguageText = "English";
-    }
     return (
         <nav className="flex items-center justify-between bg-black p-4">
-            <Link href={homeUrl}>
+            <Link href={localizedPath(language, "/")}>
                 <Image
                     src="/img/logos/logo_nobg.png"
                     alt={getTranslations(language).home_link}
@@ -35,9 +29,9 @@ const Navbar: FC<Props> = ({ language, currentUrl }) => {
                 />
             </Link>
             <Link
-                href={switchLanguageUrl}
-                hrefLang={language === "en" ? "es" : "en"}
-                lang={language === "en" ? "es" : "en"}
+                href={localizedPath(otherLanguage, path)}
+                hrefLang={otherLanguage}
+                lang={otherLanguage}
                 className="flex items-center space-x-2 rounded-sm bg-white px-4 py-2 text-black"
             >
                 <motion.div
@@ -50,7 +44,7 @@ const Navbar: FC<Props> = ({ language, currentUrl }) => {
                         className="mr-1"
                     />
                 </motion.div>
-                {switchLanguageText}
+                {otherLanguage === "es" ? "Español" : "English"}
             </Link>
         </nav>
     );

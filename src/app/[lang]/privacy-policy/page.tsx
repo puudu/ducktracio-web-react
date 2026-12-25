@@ -3,23 +3,29 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import getTranslations from "@/getTranslations";
+import { getLanguage } from "@/lib/getLanguage";
 import { buildMetadata } from "@/lib/seo";
 
-const localization = getTranslations("es");
+export const generateMetadata = async () => {
+    const language = await getLanguage();
+    const localization = getTranslations(language);
 
-export const metadata = buildMetadata({
-    language: "es",
-    path: "/privacy-policy",
-    title: localization.privacy_policy + " | Ducktracio",
-    description: localization.pp_1,
-});
+    return buildMetadata({
+        language,
+        path: "/privacy-policy",
+        title: localization.privacy_policy + " | Ducktracio",
+        description: localization.pp_1,
+    });
+};
 
-const PrivacyPolicy = () => {
+const PrivacyPolicy = async () => {
+    const language = await getLanguage();
+    const localization = getTranslations(language);
+
     return (
         <>
-            <Navbar language="es" currentUrl={"/es/privacy-policy/"} />
+            <Navbar language={language} path="/privacy-policy" />
             <main>
-                {" "}
                 <h1 className="bg-black p-8 text-center text-3xl text-white">
                     {localization.privacy_policy}
                 </h1>
@@ -82,7 +88,7 @@ const PrivacyPolicy = () => {
                 </div>
                 <BottomBar />
             </main>
-            <Footer language="es" />
+            <Footer language={language} />
         </>
     );
 };

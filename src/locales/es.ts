@@ -1,4 +1,6 @@
-const localization = {
+import type { Localization } from "./en";
+
+const localization: Localization = {
     home_description:
         "Ducktracio es un desarrollador independiente de videojuegos. Descubre juegos arcade, shoot 'em up y roguelite con arte propio para Android, Windows y Linux.",
     games_description:
@@ -25,7 +27,6 @@ const localization = {
     all_games: "Todos los juegos",
     game_not_found: "¡Juego no encontrado!",
     return_to_home: "Volver al inicio",
-    language_switch: "Switch to english",
 
     privacy_policy: "Política de privacidad",
     pp_1: "Política de privacidad para juegos desarrollados por Ducktracio",
@@ -49,4 +50,4 @@ const localization = {
     pp_19: "Si tiene alguna pregunta sobre esta política de privacidad, comuníquese con nosotros a ",
 };
 
-module.exports = localization;
+export default localization;

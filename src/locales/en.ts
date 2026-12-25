@@ -25,7 +25,6 @@ const localization = {
     all_games: "All games",
     game_not_found: "Game not found!",
     return_to_home: "Return to home",
-    language_switch: "Cambiar a español",
 
     privacy_policy: "Privacy Policy",
     pp_1: "Privacy policy for games developed by Ducktracio",
@@ -49,4 +48,6 @@ const localization = {
     pp_19: "If you have any questions about this privacy policy, please contact us at ",
 };
 
-module.exports = localization;
+export type Localization = Record<keyof typeof localization, string>;
+
+export default localization;

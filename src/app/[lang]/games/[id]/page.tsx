@@ -9,9 +9,8 @@ import Footer from "@/components/Footer";
 import AllGames from "@/components/AllGames";
 import getTranslations from "@/getTranslations";
 import { getGame, getGames } from "@/lib/games";
+import { getLanguage } from "@/lib/getLanguage";
 import { buildMetadata } from "@/lib/seo";
-
-const localization = getTranslations("es");
 
 interface Props {
     params: Promise<{ id: string }>;
@@ -19,14 +18,16 @@ interface Props {
 
 export const generateMetadata = async ({ params }: Props) => {
     const { id } = await params;
-    const game = getGame("es", id);
+    const language = await getLanguage();
+    const localization = getTranslations(language);
+    const game = getGame(language, id);
 
     if (!game) {
         return { title: localization.game_not_found + " | Ducktracio" };
     }
 
     return buildMetadata({
-        language: "es",
+        language,
         path: `/games/${game.id}`,
         title: game.title + " | Ducktracio",
         description: game.description,
@@ -34,20 +35,21 @@ export const generateMetadata = async ({ params }: Props) => {
     });
 };
 
-export const generateStaticParams = () =>
-    getGames("es").map((game) => ({ id: game.id }));
+export const generateStaticParams = async () =>
+    getGames(await getLanguage()).map((game) => ({ id: game.id }));
 
 const GameInfo = async ({ params }: Props) => {
     const { id } = await params;
-    const game = getGame("es", id);
+    const language = await getLanguage();
+    const localization = getTranslations(language);
+    const game = getGame(language, id);
 
     if (!game) notFound();
 
     return (
         <>
-            <Navbar language="es" currentUrl={"/es/games/" + id} />
+            <Navbar language={language} path={`/games/${game.id}`} />
             <main>
-                {" "}
                 <TopGamePresentation
                     logoPath={game.imagesPath.logo}
                     backgroundPath={game.imagesPath.background}
@@ -143,9 +145,9 @@ const GameInfo = async ({ params }: Props) => {
                     </div>
                 </div>
                 <BottomBar />
-                <AllGames language="es" />
+                <AllGames language={language} />
             </main>
-            <Footer language="es" />
+            <Footer language={language} />
         </>
     );
 };
