@@ -1,39 +1,29 @@
-import gamesEn from "../../public/locales/gamesInfo_en.json";
-import gamesEs from "../../public/locales/gamesInfo_es.json";
+import games, { type GameData } from "@/data/games";
 import type { Language } from "./language";
 
-export interface Game {
-    id: string;
-    title: string;
-    description: string;
-    status: string;
-    release: string;
-    platforms: string;
-    genre: string;
-    playerCount: string;
-    lang: string;
-    urls: {
-        page: string;
-        playstore: string;
-        itch: string;
-        trailer: string;
-    };
-    imagesPath: {
-        cover: string;
-        logo: string;
-        background: string;
-        groupPortrait: string;
-        /** Images, or .mp4 videos. */
-        screenshots: string[];
-    };
-}
+const localizeGame = (
+    { text, imagesPath, ...game }: GameData,
+    language: Language
+) => {
+    const { screenshots } = imagesPath;
 
-const games: Record<Language, Game[]> = {
-    en: gamesEn.games,
-    es: gamesEs.games,
+    return {
+        ...game,
+        ...text[language],
+        imagesPath: {
+            ...imagesPath,
+            screenshots: Array.isArray(screenshots)
+                ? screenshots
+                : screenshots[language],
+        },
+    };
 };
 
-export const getGames = (language: Language) => games[language];
+/** A game with its texts in one language. */
+export type Game = ReturnType<typeof localizeGame>;
+
+export const getGames = (language: Language): Game[] =>
+    games.map((game) => localizeGame(game, language));
 
 export const getGame = (language: Language, id: string) =>
-    games[language].find((game) => game.id === id);
+    getGames(language).find((game) => game.id === id);
